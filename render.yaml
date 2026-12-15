@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: nuwit-visualizer
+    runtime: node
+    plan: free
+    # --include=dev: webpack/sass are devDependencies, and NODE_ENV=production would skip them
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set these in the Render dashboard (no trailing slash on PROJECT_ROOT)
+      - key: CLIENT_ID
+        sync: false
+      - key: CLIENT_SECRET
+        sync: false
+      - key: PROJECT_ROOT
+        sync: false
+      - key: REDIRECT_URI
+        sync: false
